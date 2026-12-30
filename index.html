@@ -1,9 +1,9 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Project 24K • 2027</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f7f4ed;color:#36262c;max-width:760px;padding:23px 16px 60px;font:15px/1.5 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:26px Georgia;color:#71243f}small,label,p{font-size:13px;color:#655b5c}nav{display:flex;gap:5px;overflow:auto;padding:19px 0}button,select,input{border:1px solid #ded6ce;border-radius:11px;padding:11px;background:white;color:inherit;font:inherit;min-width:0}button,select{cursor:pointer}button{font-weight:600;font-size:13px}button.active,.primary{background:#752844;color:white;border-color:transparent}article,section{background:#fffefa;border:1px solid #e8e0d7;border-radius:21px;padding:19px;margin-bottom:13px}section{background:#572038;color:#fff8ec;border:none;padding:24px}section small,section p{color:#ecdcd9}h1,h2{font:normal 34px Georgia;margin:7px 0 12px}h2{font-size:23px}progress{width:100%;accent-color:#71977f;height:12px}section progress{accent-color:#b4d8b6}label{display:block;margin:7px 0}input{display:block;width:100%;margin-top:4px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.line{padding:10px 0;border-bottom:1px solid #eee6df}b{color:#34644f}footer{padding-top:15px}summary{cursor:pointer}strong{font-size:17px}#status{color:#8b3441}nav button{flex:auto;padding:11px 8px} @media(max-width:440px){nav{display:grid;grid-template-columns:repeat(3,1fr)}}
-select{max-width:100%;font-size:16px}label select,article>select{width:100%;margin-top:4px}input{max-width:100%}form button{font-size:16px}details{margin-top:14px;font-size:13px}.txn{width:100%;background:none;text-align:left;border:0;border-bottom:1px solid #eee6df;overflow-wrap:anywhere}.txn b{white-space:nowrap}nav{display:flex;flex-wrap:wrap}nav button{padding:10px 7px}nav button:first-child{flex-basis:30%}dialog{border:none;background:#f7f4ed;color:inherit;border-radius:22px;padding:0 14px 16px;width:min(96vw,530px);max-height:88dvh}dialog::backdrop{background:#23172088}dialog>div:first-child{position:sticky;top:0;background:#f7f4ed;padding:15px 0;z-index:2}dialog h2{margin:0}dialog summary{font-weight:600;padding:10px}#prefs{font:14px system-ui;padding:9px}header{font-size:clamp(18px,5.6vw,26px)}header select{padding:9px 3px;font-size:14px}header{gap:4px}#settings label{margin:10px 0}#settings article{padding:15px}#versions{display:flex;padding:4px;background:#eae4da;border-radius:15px;margin:16px 0 6px;gap:4px}#versions a{flex:1;text-align:center;color:#572038;text-decoration:none;font:600 14px/44px system-ui;border-radius:12px}#versions a[aria-current]{background:#572038;color:white}#versions a:focus-visible{outline:3px solid #428163}#versionNote{font-size:12px;color:#655b5c;text-align:center;margin-bottom:8px}#macPicker{padding:20px}</style>
-<header>Project 24K <select id=month aria-label=Month></select><button id=prefs onclick="openPrefs()" aria-label="Settings">⚙ Settings</button></header><div id=versions role=group aria-label="Dashboard version"><a id=localApp referrerpolicy=no-referrer>Local · Mac</a><a id=githubApp href="https://meowyoudoin.github.io/proj24k/" referrerpolicy=no-referrer>GitHub · Offline</a></div><div id=versionNote><span id=offline>Browser storage only</span> · Entries stay in this browser. No Mac sync.</div><dialog id=macPicker><h2>Connect to your Mac</h2><p>On your Mac, open the local dashboard. On your phone, open the paired dashboard on home Wi-Fi and tap GitHub once in the same browser. You can also enter the dashboard address below. Never paste a pairing key.</p><form id=macForm><label>Private HTTPS dashboard address<input id=macURL type=url required placeholder="https://your-mac.local:port/"></label><p id=macError role=alert></p><button class=primary>Save and open</button> <button type=button onclick="document.getElementById('macPicker').close()">Cancel</button></form></dialog><dialog id=settings aria-label="Settings"><div class=row><h2>Settings</h2><button class=primary onclick="document.querySelector('#settings').close()">Done</button></div><div id=prefBody></div></dialog>
-<nav></nav><main></main><footer><div class=row><button onclick="backup()">Export backup</button><button onclick="document.querySelector('#file').click()">Import backup</button></div><input hidden style="display:none" type=file id=file accept=".json"><p id=status></p><small>2027 · SGD · Stored in this browser only. Export a private backup before changing devices or clearing browser data. Never commit backups to GitHub.</small></footer>
+select{max-width:100%;font-size:16px}label select,article>select{width:100%;margin-top:4px}input{max-width:100%}form button{font-size:16px}details{margin-top:14px;font-size:13px}.txn{width:100%;background:none;text-align:left;border:0;border-bottom:1px solid #eee6df;overflow-wrap:anywhere}.txn b{white-space:nowrap}nav{display:flex;flex-wrap:wrap}nav button{padding:10px 7px}nav button:first-child{flex-basis:30%}dialog{border:none;background:#f7f4ed;color:inherit;border-radius:22px;padding:0 14px 16px;width:min(96vw,530px);max-height:88dvh}dialog::backdrop{background:#23172088}dialog>div:first-child{position:sticky;top:0;background:#f7f4ed;padding:15px 0;z-index:2}dialog h2{margin:0}dialog summary{font-weight:600;padding:10px}#prefs{font:14px system-ui;padding:9px}header{font-size:clamp(18px,5.6vw,26px)}header select{padding:9px 3px;font-size:14px}header{gap:4px}#settings label{margin:10px 0}#settings article{padding:15px}#versions{display:flex;padding:4px;background:#eae4da;border-radius:15px;margin:16px 0 6px;gap:4px}#versions a{flex:1;text-align:center;color:#572038;text-decoration:none;font:600 14px/44px system-ui;border-radius:12px}#versions a[aria-current]{background:#572038;color:white}#versions a:focus-visible{outline:3px solid #428163}#versionNote{font-size:12px;color:#655b5c;text-align:center;margin-bottom:8px}#macPicker{padding:20px}#inbox{background:#fffefa;border-radius:14px;padding:10px 14px;margin:14px 0 5px}#inbox summary{font-weight:600;color:#572038}#walletList button{margin:5px 4px 4px 0}#syncBadge{font-size:12px;color:#39634d;margin:3px 3px 0}#inbox[open] #versions{margin-top:9px}</style>
+<header>Project 24K <select id=month aria-label=Month></select><button id=prefs onclick="openPrefs()" aria-label="Settings">⚙ Settings</button></header><details id=inbox><summary>Wallet inbox</summary><div id=versions role=group aria-label="Dashboard version"><a id=localApp referrerpolicy=no-referrer>Local · Mac</a><a id=githubApp href="https://meowyoudoin.github.io/proj24k/" referrerpolicy=no-referrer>GitHub · Offline</a></div><div id=versionNote><span id=offline>Browser storage only</span> · Private browser storage.</div><div id=walletList></div></details><div id=syncBadge role=status></div><dialog id=macPicker><h2>Connect to your Mac</h2><p>On your Mac, open the local dashboard. On your phone, open the paired dashboard on home Wi-Fi and tap GitHub once in the same browser. You can also enter the dashboard address below. Never paste a pairing key.</p><form id=macForm><label>Private HTTPS dashboard address<input id=macURL type=url required placeholder="https://your-mac.local:port/"></label><p id=macError role=alert></p><button class=primary>Save and open</button> <button type=button onclick="document.getElementById('macPicker').close()">Cancel</button></form></dialog><dialog id=settings aria-label="Settings"><div class=row><h2>Settings</h2><button class=primary onclick="document.querySelector('#settings').close()">Done</button></div><div id=prefBody></div></dialog>
+<nav></nav><main></main><footer><div class=row><button onclick="backup()">Export backup</button><button onclick="document.querySelector('#file').click()">Import backup</button></div><input hidden style="display:none" type=file id=file accept=".json"><p id=status></p><small>2027 · SGD · Paired browsers sync with your Mac. Export a private backup before changing devices or clearing browser data. Never commit backups to GitHub.</small></footer>
 <script>
 (()=>{const mac=document.getElementById('localApp'),git=document.getElementById('githubApp'),note=document.getElementById('versionNote');git.setAttribute('aria-current','page');git.removeAttribute('href');
  const storeKey='proj24k.mac.origin',mobile=/iPhone|iPad|Android|Mobile/i.test(navigator.userAgent)||navigator.maxTouchPoints>1;
@@ -15,6 +15,29 @@ select{max-width:100%;font-size:16px}label select,article>select{width:100%;marg
  const picker=document.getElementById('macPicker');mac.onclick=e=>{if(mac.hash==='#connect'){e.preventDefault();picker.showModal()}};
  document.getElementById('macForm').onsubmit=e=>{e.preventDefault();let url=safe(document.getElementById('macURL').value);if(!url){document.getElementById('macError').textContent='Use the .local address with port, without a pairing link or key.';return}try{localStorage.setItem(storeKey,url)}catch{}location.assign(url)};
  })();
+
+function identify(doc,legacy=false){
+ for(let k of ['tx','goals','loans','subs'])for(let [i,z] of (doc[k]||[]).entries())if(!z.uid)z.uid=z.walletId?'wallet-'+z.walletId:legacy?'original-'+k+'-'+i:crypto.randomUUID()
+ return doc
+}
+function equal(a,b){if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;let keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]))}
+function combine(base,mine,theirs,choice,conflicts,path=''){
+ if(equal(mine,theirs)||equal(base,theirs))return mine
+ if(equal(mine,base))return theirs
+ if(path==='last')return mine
+ if(path==='months')return theirs.map((z,i)=>combine(base?.[i],mine[i],z,choice,conflicts,'Month '+(i+1)))
+ if(['loans','goals','subs','tx'].includes(path)){
+ let [b,l,r]=[base,mine,theirs].map(list=>new Map((list||[]).map(x=>[x.uid,x])))
+ return [...new Set([...r.keys(),...l.keys()])].map(k=>combine(b.get(k),l.get(k),r.get(k),choice,conflicts,path+' '+(r.get(k)?.name||l.get(k)?.name||r.get(k)?.merchant||l.get(k)?.merchant||k))).filter(Boolean)
+ }
+ if([mine,theirs].every(o=>o&&typeof o==='object'&&!Array.isArray(o))){
+ let out={};for(let k of new Set([...Object.keys(mine),...Object.keys(theirs)])){
+ if(['__proto__','prototype','constructor'].includes(k))continue
+ let v=combine(base?.[k],mine[k],theirs[k],choice,conflicts,(path+' '+k).trim());if(v!==undefined)out[k]=v
+ }return out}
+ conflicts.push(path.trim()+': '+String(mine??'deleted').slice(0,50)+' / '+String(theirs??'deleted').slice(0,50))
+ return choice==='mine'?mine:theirs
+}
 
 const seed=/*SEED*/{"loans":[],"subs":[],"income":"","budgets":{}}/*END*/;
 const $=s=>document.querySelector(s),key='proj24k-fallback-v1',months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),tabs=['Savings','Debt','Invest','Goals','Recurring','Budget'],money=n=>'S$'+Number(n).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2}),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),sum=a=>a.reduce((n,v)=>n+(Number(v)||0),0);
@@ -103,7 +126,73 @@ let d={...seed,months:months.map(()=>({})),goals:[{name:'Property fund'}]},m=loc
 try{d=JSON.parse(localStorage.getItem(key))||d}catch{}
 $('#month').innerHTML=months.map(x=>'<option>'+x+' 2027</option>').join('');{$('#month').add(new Option('Dec 2026','past',true,true),0);$('#month').selectedIndex=past?0:m+1}
 $('#month').onchange=e=>{edit=-1;past=e.target.value==='past';if(!past){m=months.indexOf(e.target.value.split(' ')[0]);}if(past&&t<6)t=6;filter='';render()};
-function save(){try{localStorage.setItem(key,JSON.stringify(d));$('#status').textContent='Saved on this device'}catch{$('#status').textContent='Storage unavailable. Export a backup.'}}
+const pairKey='proj24k-pair-v2',archiveKey='proj24k-dec-v2',cacheKey='proj24k-base-v2',stampKey='proj24k-rev-v2';
+let device=JSON.parse(localStorage.getItem(pairKey)||'null'),baseCopy=JSON.parse(localStorage.getItem(cacheKey)||'null'),version=Number(localStorage.getItem(stampKey)||-1),sending=false,timer,editCount=0,conflict=false;
+history26.push(...JSON.parse(localStorage.getItem(archiveKey)||'[]'));
+function noteSync(v){$('#syncBadge').textContent=v}
+function later(){clearTimeout(timer);timer=setTimeout(()=>exchange(),650)}
+function syncControls(){
+ $('#walletList').innerHTML=device?'<p>Paired with your Mac. Edits sync while this page is open and the Mac is reachable. Open Local for Wallet tap review.</p><button id=nowSync>Sync now</button> <button id=forgetSync>Disconnect</button>':'<p>Pair on a trusted device only. In Local → Wallet inbox, tap Pair GitHub. Enter the code here. A copy of your records will be stored in this browser and available to scripts on this GitHub Pages origin. The code is valid for 3 minutes.</p><input id=pinEntry inputmode=numeric maxlength=8 placeholder="8-digit code" aria-label="Mac pairing code"><button id=doSync>Pair and sync</button>';
+ if(device){
+ $('#nowSync').onclick=()=>{conflict=false;exchange(true)};
+ $('#forgetSync').onclick=()=>{if(!confirm('Stop syncing and keep the current records in this browser? Use Revoke access on the Mac to invalidate all pairings.'))return;localStorage.removeItem(pairKey);location.reload()}
+ }else $('#doSync').onclick=async()=>{
+ let pin=$('#pinEntry').value.trim(),address=new URL($('#localApp').href);
+ if(!/^\d{8}$/.test(pin))return noteSync('Enter the 8-digit code')
+ if(address.origin!=='http://127.0.0.1:24828'&&!(address.protocol==='https:'&&address.hostname.endsWith('.local')&&address.port))return noteSync('Open GitHub from the paired Mac dashboard first')
+ try{noteSync('Pairing…');let v=await postBridge(address.origin,'pair',{pin});if(!v.token)throw Error()
+ device={origin:address.origin,token:v.token};localStorage.setItem(pairKey,JSON.stringify(device));syncControls();exchange(true)
+ }catch(e){noteSync(e.message==='401'?'Code expired or incorrect':'Cannot pair · check Wi-Fi and local network permission')}}
+}
+async function postBridge(origin,path,body,token){
+ let r=await fetch(origin+'/bridge/'+path,{method:'POST',mode:'cors',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000),headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+ if(!r.ok)throw Error(String(r.status));return r.json()
+}
+function firstBase(){
+ let x={loans:[],subs:[],income:'',budgets:{},months:months.map(()=>({})),goals:[{uid:'original-goals-0',name:'Property fund'}],tx:[],lady:'0',ladyTravelDefault:true,trust:{},rates:{}};
+ for(let i of rewardMethods)if(i!==2&&d.rates?.[i]&&equal(d.rates[i],defaults[i]||{}))x.rates[i]=d.rates[i]
+ return x
+}
+function busyEdit(){return edit>=0||$('#settings').open||document.activeElement.matches('main input,main select,main textarea')||$('#entry')?.elements.amount.value||$('#entry')?.elements.merchant.value||$('#price')?.value}
+async function exchange(manual=false){
+ if(!device||sending||conflict||document.hidden&&!manual)return;
+ sending=true;
+ try{
+ const req=b=>postBridge(device.origin,'state',b,device.token)
+ for(let tries=0;tries<4;tries++){
+ let start=editCount,remote=await req({rev:baseCopy?version:-1,archive:!history26.length});
+ if(start!==editCount){later();return}
+ if(remote.archive){history26.splice(0,history26.length,...remote.archive);localStorage.setItem(archiveKey,JSON.stringify(history26))}
+ let right=remote.doc?identify(remote.doc,true):baseCopy;
+ if(!right)throw Error('missing')
+ if(!baseCopy&&d.goals?.[0]?.name==='Property fund')d.goals[0].uid='original-goals-0'
+ identify(d);let errors=[],combined=combine(baseCopy||firstBase(),d,right,null,errors)
+ if(errors.length){
+ if(!manual){conflict=true;noteSync('Conflicting edits · Wallet inbox → Sync now');return}
+ let keep=confirm('Both copies changed these fields. OK keeps this browser’s values. Cancel keeps the Mac’s values. Other edits are merged.\\n'+errors.slice(0,8).join('\\n'))
+ if(keep)combined=combine(baseCopy||firstBase(),d,right,'mine',[])
+ }
+ let changed=!equal(combined,d);
+ if(changed&&busyEdit()){noteSync('Updates waiting · finish editing');return}
+ let baselineAtSend=structuredClone(d),finalRev=remote.rev;
+ if(!equal(combined,right)){
+ try{finalRev=(await req({rev:remote.rev,doc:combined})).rev}catch(e){if(e.message==='409')continue;throw e}
+ }
+ baseCopy=structuredClone(combined);version=finalRev;
+ localStorage.setItem(cacheKey,JSON.stringify(baseCopy));localStorage.setItem(stampKey,String(version))
+ if(start!==editCount){let clashes=[];let after=combine(baselineAtSend,d,combined,null,clashes);if(!clashes.length){d=after;localStorage.setItem(key,JSON.stringify(d))}later();return}
+ if(changed||remote.archive){d=combined;localStorage.setItem(key,JSON.stringify(d));render()}
+ noteSync('GitHub · Synced with Mac');return
+ }later()
+ }catch(e){noteSync(e.message==='401'?'Pairing revoked · Disconnect and pair again':e.message==='400'?'Mac rejected update · check entries':'GitHub · Offline · retrying automatically')}
+ finally{sending=false}
+}
+function initBridge(){
+ identify(d);syncControls();noteSync(device?'Checking Mac…':'GitHub · Device only');exchange()
+ setInterval(()=>exchange(),15000);window.addEventListener('online',()=>exchange());document.addEventListener('visibilitychange',()=>exchange());window.addEventListener('pageshow',()=>exchange());
+}
+
+function save(){try{identify(d);editCount++;localStorage.setItem(key,JSON.stringify(d));if(device){noteSync('GitHub · Changes pending');later()}$('#status').textContent='Saved on this device'}catch{$('#status').textContent='Storage unavailable. Export a backup.'}}
 function field(o,k,label,type='number'){let i=refs.push([o,k,type])-1;return '<label>'+esc(label)+'<input data-i="'+i+'" type="'+type+'" '+(type==='number'?'step=".01" placeholder="—"':'')+' value="'+esc(o[k])+'"></label>'}
 function line(a,v){return '<div class="row line"><span>'+esc(a)+'</span><b>'+money(v)+'</b></div>'}
 function hero(a,v,s,goal){return '<section><small>'+esc(a)+'</small><h1>'+money(v)+'</h1>'+(goal>0?'<progress value="'+Math.max(0,v)+'" max="'+goal+'"></progress>':'')+'<p>'+esc(s)+'</p></section>'}
@@ -156,12 +245,12 @@ return (past?'':hero(months[m].toUpperCase()+' · LEFT TO SPEND',budget-monthly(
 card(edit<0?'New transaction':'Edit transaction',`<form id="entry"><div class=grid><label>Amount · SGD<input name=amount inputmode=decimal type=number min=.01 max=99999999 step=.01 required placeholder="0.00" value="${r.amount?(r.amount/100).toFixed(2):''}"></label><label>Date<input type=date required name=date min=2026-12-01 max=2027-12-31 value="${esc(r.date)}"></label></div><label>Merchant or note<input name=merchant maxlength=120 required placeholder="e.g. Lunch at Maxwell" value="${esc(r.merchant)}"></label><label>Paid with<select name=method>${paymentOptions(r.method)}</select></label><div id=trustEntry hidden><label>Trust spend<select name=fx><option value=local>Local</option><option value=foreign ${r.fx==='foreign'?'selected':''}>Foreign</option></select></label><label id=qual><span id=qualName></span><select name=qual><option value=no>Not confirmed</option><option value=yes ${r.qual==='yes'?'selected':''}>Eligible preferred category</option></select></label><small>Change the quarterly plan in Settings.</small></div><div id=uob hidden><label>UOB Absolute rate<select name=tier>${options(['Auto · tax and dental reduced','Standard · includes SimplyGo','Reduced · selected MCC'],Number(r.tier||0))}</select></label><label>Merchant code if known<input name=mcc inputmode=numeric maxlength=4 pattern="[0-9]{4}" value="${esc(r.mcc)}" placeholder="e.g. 4900"></label><small>Use Wallet top-up for Grab funding. Pick Reduced for qualifying education, charity, government, healthcare, utilities, rentals and professional services.</small></div><div id="liveRate" aria-live="polite" style="background:#e5eee3;color:#28533e;font-weight:600;padding:12px;border-radius:12px;font-size:14px"></div><div class=grid><label>Category<select name=cat>${options(cats,r.cat)}</select></label><label>Entry type<select name=kind>${options(kinds,r.kind)}</select></label></div><details ${r.cb||r.mp?'open':''}><summary>Rewards · override card rate</summary><p>Leave both blank for card defaults. Enter 0 to exclude. An override replaces both rates. UOB Grab top-ups earn 0.3%. Refunds reverse rewards. Reimbursements keep the original rewards.</p><div class=grid><label>Cashback %<input name=cb type=number min=0 step=any value="${esc(r.cb)}"></label><label>Miles per S$<input name=mp type=number min=0 step=any value="${esc(r.mp)}"></label></div></details><button class=primary style="width:100%;margin-top:10px">${edit<0?'Add transaction':'Save changes'}</button></form>`+(edit<0?'':'<p><button onclick="edit=-1;render()">Cancel</button> <button onclick="if(confirm(\'Delete this transaction?\')){d.tx.splice(edit,1);edit=-1;save();render()}">Delete</button></p>')+'<details><summary>How entries count</summary><p>Use the actual GrabPay purchase for spending. Log top-ups separately as Wallet top-up with the funding card. Refunds and reimbursements reduce the selected category on receipt. Transfers, repayments and top-ups are records only. Update balances in Debt or Savings separately.</p></details>')+
 card((past?'Dec additions':months[m]+' activity'),'<select aria-label="Filter payment method" onchange="filter=this.value;render()"><option value="">All payment methods</option>'+options(methods,filter===''?-1:+filter)+'</select>'+line('Net purchases shown',sum(list.map(cost))/100)+line('All entries · signed subtotal',sum(list.map(x=>x.amount*([1,2].includes(x.kind)?-1:1)))/100)+list.map(x=>'<button class="row line txn" onclick="edit='+d.tx.indexOf(x)+';render();window.scrollTo(0,0)"><span>'+esc(x.merchant)+'<br><small>'+esc(x.date.slice(5))+' · '+esc(cats[x.cat])+'<br>'+esc(methods[x.method])+' · '+esc(kinds[x.kind])+rewardText(x)+'</small></span><b>'+money((cost(x)||x.amount)/100)+'</b></button>').join('')+(list.length?'':'<p>No entries yet.</p>'))
 }
-$('main').onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));if(!v.merchant.trim())return;let r={date:v.date,merchant:v.merchant.trim(),amount:Math.round(+v.amount*100),cat:+v.cat,method:+v.method,fx:v.fx,qual:v.qual,tier:v.tier,mcc:v.mcc,cb:v.cb,mp:v.mp,kind:+v.kind};if(r.method===2)r.plan=edit>=0&&d.tx[edit].method===2&&qtr(r.date)===qtr(d.tx[edit].date)?d.tx[edit].plan:plan(r);if(edit<0)d.tx.push(r);else d.tx[edit]=r;d.last=r.method;edit=-1;filter='';past=v.date.startsWith('2026');if(!past)m=Number(v.date.slice(5,7))-1;$('#month').selectedIndex=past?0:m+1;save();render();$('#status').textContent.includes('unavailable')||($('#status').textContent='Saved on this device');$('h2').textContent='Saved ✓ · New transaction'}
+$('main').onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));if(!v.merchant.trim())return;let r={date:v.date,merchant:v.merchant.trim(),amount:Math.round(+v.amount*100),cat:+v.cat,method:+v.method,fx:v.fx,qual:v.qual,tier:v.tier,mcc:v.mcc,cb:v.cb,mp:v.mp,kind:+v.kind};if(r.method===2)r.plan=edit>=0&&d.tx[edit].method===2&&qtr(r.date)===qtr(d.tx[edit].date)?d.tx[edit].plan:plan(r);if(edit<0)d.tx.push(r);else d.tx[edit]={...d.tx[edit],...r};d.last=r.method;edit=-1;filter='';past=v.date.startsWith('2026');if(!past)m=Number(v.date.slice(5,7))-1;$('#month').selectedIndex=past?0:m+1;save();render();$('#status').textContent.includes('unavailable')||($('#status').textContent='Saved on this device');$('h2').textContent='Saved ✓ · New transaction'}
 
 let archiveFilter='';function archive(){
 $('nav').innerHTML=['Transactions','Rewards','Which card?'].map((v,i)=>'<button class="'+(t===i+6?'active':'')+'" onclick="t='+(i+6)+';render()">'+v+'</button>').join('');
 if(t===8){$('main').innerHTML=guide();hook();return}
-$('main').innerHTML=t===7?card('December estimates','See individual estimates in Transactions.'):journal(0);hook()
+$('main').innerHTML=t===7?card('December estimates','See individual estimates in Transactions.'):journal(0)+(history26.length?card('Saved statement activity',line('Personal spending',sum(history26.map(x=>x[5]))/100)+history26.slice().reverse().map(x=>'<div class="line">'+esc(x[0])+' · '+esc(x[1])+' · '+esc(x[2])+'<br><b>'+money(x[5]/100)+'</b></div>').join('')):'');hook()
 }
 function render(){
 d.trust??={};for(let x of d.tx||[])if(x.method===2&&x.plan==null)x.plan=plan(x);
@@ -180,6 +269,6 @@ $('main').innerHTML=html;hook()}
 $('main').oninput=e=>{if(e.target.dataset.i==null)return;let [o,k,type]=refs[e.target.dataset.i];o[k]=e.target.value;save()};
 $('main').onchange=e=>{if(e.target.dataset.i!=null){setTimeout(()=>{if(document.activeElement.tagName!=='INPUT')render()},180)}};
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='Private-24K-2027.json';a.click()}
-$('#file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(![x.months,x.goals,x.loans,x.subs].every(Array.isArray)||x.months.length!==12||!x.budgets||JSON.stringify(x.budgets).includes('<'))throw Error();if(confirm('Replace this browser’s records with the backup?')){edit=-1;let old=d;try{d=x;render();save()}catch{d=old;render();throw Error()}}}catch{alert('Unable to load this backup.')}e.target.value=''};render()
+$('#file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(![x.months,x.goals,x.loans,x.subs].every(Array.isArray)||x.months.length!==12||!x.budgets||JSON.stringify(x.budgets).includes('<'))throw Error();if(confirm('Replace records with this backup? If paired, this also changes the Mac.')){edit=-1;let old=d;try{d=x;render();save()}catch{d=old;render();throw Error()}}}catch{alert('Unable to load this backup.')}e.target.value=''};render();initBridge()
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>document.getElementById('offline').textContent='Ready offline').catch(()=>document.getElementById('offline').textContent='Offline cache unavailable')}
 </script></html>
