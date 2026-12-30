@@ -1,45 +1,26 @@
 # Project 24K
 
-A mobile spending and rewards tracker for everyday purchases in Singapore.
+[Open Project 24K](https://meowyoudoin.github.io/proj24k/) · [Open Local on this Mac](http://127.0.0.1:24828/)
 
-**[Open the offline dashboard](https://meowyoudoin.github.io/proj24k/)** · [Open Local on this Mac](http://127.0.0.1:24828/)
+A mobile budget, transaction and card rewards tracker. Open **Wallet inbox** to switch between Local and GitHub. The public site starts empty and works independently without a server.
 
-## Switch dashboards
+## Pair once per trusted browser
 
-Use the two buttons at the top. The highlighted button shows which copy is open.
+1. Open the private Local dashboard. Expand **Wallet inbox** and select **Pair GitHub**.
+2. Open **GitHub** from that same inbox. On your phone, first open Local via the paired HTTPS dashboard on your home network.
+3. In the GitHub dashboard’s **Wallet inbox**, enter the eight-digit code within three minutes. Tap **Pair and sync** and allow local network access if prompted.
+4. Look for **Synced with Mac**. Open the page online once and wait for **Ready offline** before relying on offline access.
 
-| Button | Where records live | When to use it |
-| --- | --- | --- |
-| Local · Mac | Your separately installed Mac database | Everyday tracking and Wallet inbox review when the Mac is reachable |
-| GitHub · Offline | The current browser on this device | Manual entry when the Mac is unavailable |
+A paired browser saves a copy of your records on that device and connects directly to your Mac. Financial records are never committed to the repository. Pair only if you trust the device and all scripts hosted on this GitHub Pages origin. Keep codes and backups private. To stop access, use **Revoke access** on Local, then **Disconnect** on each browser. Revocation does not erase existing browser copies.
 
-**Switching changes the page you see. It does not copy or merge records.** Save a transaction before switching. The public site starts empty and has no direct access to the private database.
+## When the Mac is unavailable
 
-### On a Mac
+Use the GitHub copy for offline edits. Keep the browser data intact. The open page retries after edits, on reconnect, when brought to the foreground and periodically. Both dashboards must be able to reach the same private service. A sleeping Mac, a blocked local network request or a closed browser can delay sync. This is not a cloud backup.
 
-Start your private dashboard first. The Local button opens the service on this computer. The private service and Wallet receiver are not included in this repository.
+Separate edits merge by record. If both copies changed the same field, open **Wallet inbox → Sync now** to review the choice. Review possible duplicate purchases entered independently. Imported backups replace records and can affect the paired Mac. The private Wallet tap inbox stays on Local.
 
-### On an iPhone
+## Dashboard
 
-1. On home Wi-Fi, open the paired local dashboard in Safari.
-2. Tap **GitHub · Offline** once. The page remembers the Mac’s local address in this browser. The address travels in a URL fragment that the page removes. Pairing keys and transactions are excluded.
-3. Wait for **Ready offline** before going offline. Tap **Local · Mac** to return when the Mac is awake and reachable.
+Select a 2027 month for the full budget, debt, investing, savings goals and subscription views. Use **Which card?** to compare estimated rewards and **Settings** to adjust rates. Online merchant lookup requires connectivity. Check estimates against bank statements.
 
-If you open GitHub first, tap Local to enter the private HTTPS dashboard address. Never enter a pairing key. A different browser or Home Screen installation may need its own setup. If the Mac is unavailable, use Back to return to the offline copy.
-
-## Track spending and rewards
-
-- **Transactions** records purchases, refunds and reimbursements. Log wallet funding separately to avoid double-counting spending.
-- **Which card?** compares estimated earnings against remaining monthly caps. Check the payment channel and merchant category. Online merchant search requires internet access. Saved category data and the calculator work offline.
-- **Settings** controls the UOB Lady’s category, quarterly Trust reward mode and card rates. Estimates may differ from issuer statements.
-- **Budget, Savings, Debt, Invest, Goals and Recurring** help plan the year. Select a 2027 month for the full dashboard.
-
-## Keep a backup
-
-Use **Export backup** before clearing browser data or changing devices. **Import backup replaces the destination’s records.** It does not merge them. To reconcile a few offline purchases, check the Wallet inbox and enter only missing items in Local.
-
-Keep backups private. Never commit transaction logs, statements, credentials, keys or certificates. The offline dashboard and the iPhone Wallet queue are independent. GitHub Pages cannot receive Wallet submissions.
-
-## Site files
-
-The static site uses `index.html` and `sw.js`. GitHub Pages serves the root of the main branch. No build step is required. After an update, reload while online to refresh the cached page.
+The static site uses `index.html` and `sw.js`. The private Mac service, certificates, financial files and Wallet receiver are intentionally excluded.
